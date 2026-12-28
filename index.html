@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chair Yoga</title>
+<meta name="theme-color" content="#2e6367">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+         background:#fffdf8; color:#22393b; font:17px/1.45 system-ui, sans-serif; text-align:center; padding:24px; box-sizing:border-box; }
+  img { width:128px; height:128px; border-radius:28px; }
+  h1 { margin:0; font-size:26px; }
+  p { margin:0; max-width:340px; color:#5d6f70; }
+  a, button { font:inherit; font-weight:600; border-radius:999px; padding:14px 28px; border:0; text-decoration:none; }
+  a { background:#2e6367; color:#fff; } button { background:#e9e3d6; color:#22393b; }
+  [hidden] { display:none; }
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="">
+<h1>Chair Yoga</h1>
+<p id="msg">Opening…</p>
+<button id="install" hidden>Install app</button>
+<a id="open" href="https://claude.ai/artifact/NhRD9TYkJr15gkNRZTLg1u" hidden>Open Chair Yoga</a>
+<script>
+  // This page is only a front door with an icon. Opened from the installed icon it goes straight to the app;
+  // opened in a browser tab it waits, so that there is time to install it.
+  var APP = 'https://claude.ai/artifact/NhRD9TYkJr15gkNRZTLg1u';
+  var installed = /[?&]go=1/.test(location.search) || matchMedia('(display-mode: standalone)').matches;
+  if (installed) location.replace(APP);
+  else {
+    document.getElementById('open').hidden = false;
+    document.getElementById('msg').textContent = 'To put this on your home screen, open the browser menu and choose "Install app" or "Add to Home screen".';
+    var ask = null, btn = document.getElementById('install');
+    addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; btn.hidden = false; });
+    btn.onclick = function () { if (ask) { ask.prompt(); ask = null; btn.hidden = true; } };
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+</script>
+</body>
+</html>
